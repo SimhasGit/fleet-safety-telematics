@@ -1,0 +1,70 @@
+# CI pipeline — runs on every push and pull request to main.
+# GitHub Actions reads YAML files from .github/workflows/ automatically.
+# Each 'job' runs in a fresh virtual machine on GitHub's infrastructure.
+
+name: CI — Build & Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  # -----------------------------------------------------------------------
+  # Job 1: Build and test the .NET backend
+  # -----------------------------------------------------------------------
+  backend:
+    name: Backend (dotnet build + test)
+    runs-on: ubuntu-latest   # free Linux runner provided by GitHub
+
+    steps:
+      # Checkout the repository code into the runner
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Install the .NET 8 SDK on the runner
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      # Restore NuGet packages (like npm install for .NET)
+      - name: Restore dependencies
+        run: dotnet restore backend/FleetSafety.sln
+
+      # Build the solution in Release mode — catches compile errors
+      - name: Build
+        run: dotnet build backend/FleetSafety.sln --configuration Release --no-restore
+
+      # Run all xUnit tests — the job fails if any test fails
+      - name: Test
+        run: dotnet test backend/FleetSafety.sln --configuration Release --no-build --verbosity normal
+
+  # -----------------------------------------------------------------------
+  # Job 2: Build the React frontend
+  # -----------------------------------------------------------------------
+  frontend:
+    name: Frontend (npm install + build)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Install Node.js 20
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: frontend
+
+      # TypeScript type-check + Vite build — catches type errors and bundle issues
+      - name: Build
+        run: npm run build
+        working-directory: frontend

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- This is a class library — it produces a .dll, not an executable -->
+    <OutputType>Library</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>    <!-- enforces null-safety at compile time (C# 8+ feature) -->
+    <ImplicitUsings>enable</ImplicitUsings>  <!-- auto-imports System, System.Collections.Generic, etc. -->
+  </PropertyGroup>
+
+</Project>

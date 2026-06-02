@@ -1,0 +1,42 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.swp
+*.sln.docstates
+project.lock.json
+*.nupkg
+*.snupkg
+local.settings.json
+appsettings.Development.json
+
+# EF Core migrations (keep the Migrations folder, ignore generated SQL)
+# Uncomment if you don't want to commit migrations:
+# */Migrations/
+
+# Node / React
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# SQLite database file (generated at runtime)
+*.db
+*.db-shm
+*.db-wal
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Rider / VS Code
+.idea/
+.vscode/
+*.code-workspace

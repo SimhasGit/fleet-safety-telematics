@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Tells the SDK this is an xUnit test project so 'dotnet test' discovers it -->
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- xUnit: the test framework -->
+    <PackageReference Include="xunit" Version="2.7.0" />
+    <!-- xUnit runner: lets 'dotnet test' discover and run xUnit tests -->
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.7">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.9.0" />
+    <!-- FluentAssertions gives readable assertions like: result.Should().HaveCount(1) -->
+    <PackageReference Include="FluentAssertions" Version="6.12.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Reference the Core library so tests can use EventProcessorService -->
+    <ProjectReference Include="..\FleetSafety.Core\FleetSafety.Core.csproj" />
+  </ItemGroup>
+
+</Project>
